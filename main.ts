@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-const input = require("fs").readFileSync(0, "utf-8");
-console.log(input.split("").map(c => {
-  const code = c.charCodeAt(0);
-  if (code >= 65 && code <= 90) return String.fromCharCode(code + 32);
-  if (code >= 97 && code <= 122) return String.fromCharCode(code - 32);
-  return c;
-}).join(""));
+const fs = require("fs");
+function swapCase(b) {
+  for (let i = 0; i < b.length; i++) {
+    const c = b[i];
+    if (c >= 65 && c <= 90) b[i] = c + 32;
+    else if (c >= 97 && c <= 122) b[i] = c - 32;
+  }
+  return b;
+}
+process.stdout.write(swapCase(fs.readFileSync(0)));
